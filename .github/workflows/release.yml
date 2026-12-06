@@ -46,7 +46,7 @@ jobs:
       - name: Validate release
         run: |
           uv run --group=dev pytest -vvv . --cov --cov-config=pyproject.toml
-          uv run --group=dev prek run --all-files --hook-stage pre-commit
+          uv run --group=dev prek run --all-files --group lint-pre-commit
           uv run --group=dev prek run --all-files --hook-stage pre-push
           uv run --group=dev prek run --all-files --hook-stage manual
 
