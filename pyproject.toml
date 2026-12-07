@@ -484,14 +484,6 @@ ignore_names = [
 ]
 
 [tool.strict_kwargs]
-# Existing callable contracts retained during the KW003 rollout.
-ignore_definitions = [
-    "src.enchant_spellcheck._exclusions._mask_span",
-    "src.enchant_spellcheck._exclusions.mask_backticks",
-    "src.enchant_spellcheck._exclusions.mask_text",
-    "src.enchant_spellcheck._jinja.mask_jinja",
-    "src.enchant_spellcheck.main",
-]
 # `relative_to` and `is_relative_to` have `other` parameter that is
 # positional-only on Python 3.14+.
 # We need to support older versions, so we ignore them.

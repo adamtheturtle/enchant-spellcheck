@@ -54,7 +54,7 @@ def _tag_end(*, content: str, start: int) -> int:
     raise _unterminated(content=content, start=start, kind="tag")
 
 
-def mask_jinja(content: str) -> str:
+def mask_jinja(*, content: str) -> str:
     """Hide default Jinja tags and comments, retaining literal raw content."""
     parts: list[str] = []
     position = 0
