@@ -91,7 +91,7 @@ dev = [
     # ``sphinxcontrib-towncrier`` renders unreleased news fragments
     # as Markdown in docs/source/unreleased.md during Sphinx builds.
     "sphinxcontrib-towncrier==0.5.0a0",
-    "strict-kwargs==2026.11.14",
+    "strict-kwargs==2026.12.7.post1",
     "towncrier==26.9.0",
     "ty==0.0.115",
     "vale==3.29.0.0",
@@ -485,6 +485,8 @@ ignore_names = [
 ]
 
 [tool.strict_kwargs]
+require_explicit_parameter_kinds = true
+definition_paths = [ "src" ]
 # `relative_to` and `is_relative_to` have `other` parameter that is
 # positional-only on Python 3.14+.
 # We need to support older versions, so we ignore them.

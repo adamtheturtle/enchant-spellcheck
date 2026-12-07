@@ -11,7 +11,7 @@ _CLOSING = {"{{": "}}", "{%": "%}", "{#": "#}"}
 _BRACKETS = {"(": ")", "[": "]", "{": "}"}
 
 
-def _unterminated(content: str, start: int, kind: str) -> ValueError:
+def _unterminated(*, content: str, start: int, kind: str) -> ValueError:
     """Describe an unfinished construct at its original source
     position.
     """
@@ -22,7 +22,7 @@ def _unterminated(content: str, start: int, kind: str) -> ValueError:
     )
 
 
-def _tag_end(content: str, start: int) -> int:
+def _tag_end(*, content: str, start: int) -> int:
     """Find a closing delimiter outside strings and expression
     brackets.
     """
@@ -54,7 +54,7 @@ def _tag_end(content: str, start: int) -> int:
     raise _unterminated(content=content, start=start, kind="tag")
 
 
-def mask_jinja(content: str) -> str:
+def mask_jinja(*, content: str) -> str:
     """Hide default Jinja tags and comments, retaining literal raw content."""
     parts: list[str] = []
     position = 0

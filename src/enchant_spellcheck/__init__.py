@@ -38,6 +38,7 @@ _WORDS = re.compile(pattern=r"\w+(?:['\u2019]\w+)*", flags=re.UNICODE)
 )
 @click.version_option(package_name="enchant-spellcheck")
 def main(
+    *,
     files: tuple[Path, ...],
     known_words: Path | None,
     language: str,
