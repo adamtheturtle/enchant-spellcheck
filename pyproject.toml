@@ -90,7 +90,7 @@ dev = [
     # ``sphinxcontrib-towncrier`` renders unreleased news fragments
     # as Markdown in docs/source/unreleased.md during Sphinx builds.
     "sphinxcontrib-towncrier==0.5.0a0",
-    "strict-kwargs==2026.11.14",
+    "strict-kwargs==2026.12.6",
     "towncrier==26.9.0",
     "ty==0.0.115",
     "vale==3.29.0.0",
@@ -484,6 +484,14 @@ ignore_names = [
 ]
 
 [tool.strict_kwargs]
+# Existing callable contracts retained during the KW003 rollout.
+ignore_definitions = [
+    "src.enchant_spellcheck._exclusions._mask_span",
+    "src.enchant_spellcheck._exclusions.mask_backticks",
+    "src.enchant_spellcheck._exclusions.mask_text",
+    "src.enchant_spellcheck._jinja.mask_jinja",
+    "src.enchant_spellcheck.main",
+]
 # `relative_to` and `is_relative_to` have `other` parameter that is
 # positional-only on Python 3.14+.
 # We need to support older versions, so we ignore them.

@@ -11,7 +11,7 @@ _CLOSING = {"{{": "}}", "{%": "%}", "{#": "#}"}
 _BRACKETS = {"(": ")", "[": "]", "{": "}"}
 
 
-def _unterminated(content: str, start: int, kind: str) -> ValueError:
+def _unterminated(*, content: str, start: int, kind: str) -> ValueError:
     """Describe an unfinished construct at its original source
     position.
     """
@@ -22,7 +22,7 @@ def _unterminated(content: str, start: int, kind: str) -> ValueError:
     )
 
 
-def _tag_end(content: str, start: int) -> int:
+def _tag_end(*, content: str, start: int) -> int:
     """Find a closing delimiter outside strings and expression
     brackets.
     """
