@@ -126,5 +126,3 @@ rst_prolog = f"""
 .. |github-owner| replace:: adamtheturtle
 .. |github-repository| replace:: enchant-spellcheck
 """
-
-coverage_modules = ["enchant_spellcheck"]
