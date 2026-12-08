@@ -545,3 +545,10 @@ forbidden_modules = [
     "enchant",
     "enchant_spellcheck.__main__",
 ]
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+    "fixit.rules:NoNamedTuple",
+    "fixit.rules.extra:ExplicitFrozenDataclass",
+]
