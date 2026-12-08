@@ -25,7 +25,7 @@ _USAGE_ERROR = 2
         "",
     ],
 )
-def test_valid_text(tmp_path: Path, content: str) -> None:
+def test_valid_text(*, tmp_path: Path, content: str) -> None:
     """Valid words, numbers, and matching backtick spans pass."""
     document = tmp_path / "document.txt"
     _ = document.write_text(data=content, encoding="utf-8")
@@ -34,7 +34,7 @@ def test_valid_text(tmp_path: Path, content: str) -> None:
     assert result.output == ""
 
 
-def test_positions_and_order(tmp_path: Path) -> None:
+def test_positions_and_order(*, tmp_path: Path) -> None:
     """Diagnostics retain positions after exclusions and follow source
     order.
     """
@@ -53,7 +53,7 @@ def test_positions_and_order(tmp_path: Path) -> None:
     ]
 
 
-def test_known_words(tmp_path: Path) -> None:
+def test_known_words(*, tmp_path: Path) -> None:
     """Accepted words are stripped, blank lines ignored, and case
     preserved.
     """
@@ -69,7 +69,7 @@ def test_known_words(tmp_path: Path) -> None:
     assert result.stderr == f"{document}:1:10: Misspelled word: 'Zzcustom'\n"
 
 
-def test_multiple_files(tmp_path: Path) -> None:
+def test_multiple_files(*, tmp_path: Path) -> None:
     """All supplied files are checked even after a misspelling is
     found.
     """
@@ -98,7 +98,7 @@ def test_multiple_files(tmp_path: Path) -> None:
         "zzdon\u2019t",
     ],
 )
-def test_unknown_tokens(tmp_path: Path, content: str) -> None:
+def test_unknown_tokens(*, tmp_path: Path, content: str) -> None:
     """Unmatched delimiters and unknown Unicode tokens remain checked."""
     document = tmp_path / "document.txt"
     _ = document.write_text(data=content, encoding="utf-8")
@@ -107,7 +107,7 @@ def test_unknown_tokens(tmp_path: Path, content: str) -> None:
     assert "Misspelled word:" in result.stderr
 
 
-def test_missing_dictionary(tmp_path: Path) -> None:
+def test_missing_dictionary(*, tmp_path: Path) -> None:
     """An unavailable dictionary produces an actionable usage error."""
     document = tmp_path / "document.txt"
     document.touch()
@@ -121,7 +121,7 @@ def test_missing_dictionary(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     argnames="invalid_file", argvalues=["document", "known_words"]
 )
-def test_invalid_utf8(tmp_path: Path, invalid_file: str) -> None:
+def test_invalid_utf8(*, tmp_path: Path, invalid_file: str) -> None:
     """Invalid document or accepted-word encoding produces a usage
     error.
     """
@@ -149,14 +149,14 @@ def test_invalid_utf8(tmp_path: Path, invalid_file: str) -> None:
         ["--known-words=missing.txt", "missing-file.txt"],
     ],
 )
-def test_invalid_arguments(args: list[str]) -> None:
+def test_invalid_arguments(*, args: list[str]) -> None:
     """Missing files and arguments fail with usage errors."""
     result = CliRunner().invoke(cli=main, args=args)
     assert result.exit_code == _USAGE_ERROR
 
 
 @pytest.mark.parametrize(argnames="option", argvalues=["--help", "--version"])
-def test_information(option: str) -> None:
+def test_information(*, option: str) -> None:
     """Help and version are available without input files."""
     result = CliRunner().invoke(cli=main, args=[option])
     assert result.exit_code == 0

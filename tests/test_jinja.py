@@ -37,7 +37,7 @@ _USAGE_ERROR = 2
         '{% raw %}{{ "`" }}{% endraw %}Hello `zzignored` world.',
     ],
 )
-def test_jinja_exclusions(tmp_path: Path, content: str) -> None:
+def test_jinja_exclusions(*, tmp_path: Path, content: str) -> None:
     """Syntax is ignored without requiring a balanced template."""
     document = tmp_path / "document.txt"
     _ = document.write_text(data=content, encoding="utf-8")
@@ -76,7 +76,7 @@ def test_jinja_exclusions(tmp_path: Path, content: str) -> None:
     ],
 )
 def test_jinja_prose_positions(
-    tmp_path: Path, content: str, diagnostics: list[tuple[int, int, str]]
+    *, tmp_path: Path, content: str, diagnostics: list[tuple[int, int, str]]
 ) -> None:
     """Branches and raw text retain exact positions after exclusions."""
     document = tmp_path / "document.txt"
@@ -105,7 +105,9 @@ def test_jinja_prose_positions(
         ("{% raw %}Hello", "raw block"),
     ],
 )
-def test_unterminated_jinja(tmp_path: Path, content: str, kind: str) -> None:
+def test_unterminated_jinja(
+    *, tmp_path: Path, content: str, kind: str
+) -> None:
     """Unfinished constructs report input errors at their opening tag."""
     document = tmp_path / "document.txt"
     _ = document.write_text(data="Hello\n  " + content, encoding="utf-8")
@@ -119,7 +121,7 @@ def test_unterminated_jinja(tmp_path: Path, content: str, kind: str) -> None:
     )
 
 
-def test_jinja_is_opt_in(tmp_path: Path) -> None:
+def test_jinja_is_opt_in(*, tmp_path: Path) -> None:
     """Ordinary text still reports template keywords as unknown words."""
     document = tmp_path / "document.txt"
     _ = document.write_text(
@@ -130,7 +132,7 @@ def test_jinja_is_opt_in(tmp_path: Path) -> None:
     assert result.stderr == f"{document}:2:5: Misspelled word: 'endif'\n"
 
 
-def test_jinja_multiple_files_and_known_words(tmp_path: Path) -> None:
+def test_jinja_multiple_files_and_known_words(*, tmp_path: Path) -> None:
     """Template mode composes with accepted words and multiple files."""
     first = tmp_path / "first.txt"
     second = tmp_path / "second.txt"
