@@ -8,7 +8,7 @@ requires = [
 [project]
 name = "enchant-spellcheck"
 description = "Check text files against Enchant dictionaries, ignoring backtick spans."
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 keywords = [
     "cli",
     "enchant",
@@ -231,7 +231,7 @@ lint.preview = true
     "useless-suppression",
 ]
 "MESSAGES CONTROL".per-file-ignores = [
-    "enchant-spellcheck_README_rst_*.py:invalid-name",
+    "enchant-spellcheck_README_md_*.py:invalid-name",
 ]
 DEPRECATED_BUILTINS.bad-functions = [
     # Use Pylint until Ruff can ban bare builtin calls, or until custom rules
