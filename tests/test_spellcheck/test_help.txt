@@ -1,0 +1,10 @@
+Usage: enchant-spellcheck [OPTIONS] FILES...
+
+  Check FILES for unknown words, ignoring backtick spans.
+
+Options:
+  --template [jinja]  Ignore Jinja statements, expressions, and comments.
+  --known-words FILE  UTF-8 file of accepted words, one per line.
+  --language TEXT     Enchant dictionary language.  [default: en_US]
+  --version           Show the version and exit.
+  --help              Show this message and exit.

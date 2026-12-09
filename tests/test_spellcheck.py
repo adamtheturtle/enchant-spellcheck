@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 from click.testing import CliRunner
+from pytest_regressions.file_regression import FileRegressionFixture
 
 from enchant_spellcheck import main
 
@@ -155,9 +156,17 @@ def test_invalid_arguments(*, args: list[str]) -> None:
     assert result.exit_code == _USAGE_ERROR
 
 
-@pytest.mark.parametrize(argnames="option", argvalues=["--help", "--version"])
-def test_information(*, option: str) -> None:
-    """Help and version are available without input files."""
-    result = CliRunner().invoke(cli=main, args=[option])
+def test_help(*, file_regression: FileRegressionFixture) -> None:
+    """Compare the command's help with its checked-in snapshot."""
+    result = CliRunner().invoke(
+        cli=main, args=["--help"], catch_exceptions=False, terminal_width=80
+    )
+    assert result.exit_code == 0, result.output
+    file_regression.check(contents=result.output)
+
+
+def test_version() -> None:
+    """Show the program version without an input file."""
+    result = CliRunner().invoke(cli=main, args=["--version"])
     assert result.exit_code == 0
     assert "enchant-spellcheck" in result.output
