@@ -99,6 +99,9 @@ jobs:
           uv build --sdist --wheel --out-dir dist/
           uv run --group=release check-wheel-contents dist/*.whl
 
+      - name: Check the PyPI description
+        run: uvx twine@7.0.0 check --strict dist/*
+
       - name: Publish distribution to PyPI
         run: uv publish --trusted-publishing always dist/*
 
