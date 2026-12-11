@@ -270,7 +270,7 @@ hooks = [
   {
     id = "vulture-docs",
     name = "vulture docs",
-    entry = 'uv run --group=dev doccmd --no-write-to-file --language=python --command="vulture"',
+    entry = 'uv run --group=dev doccmd --no-write-to-file --language=python --command="vulture --exclude .venv,_setuptools_scm_version.py"',
     language = "python",
     types_or = [
       "markdown",
