@@ -70,7 +70,7 @@ dev = [
     "pyroma==5.0.1",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "pytest-fail-on-skip==2026.12.16",
+    "pytest-fail-on-skip==2026.12.16.1",
     "pytest-regressions==2.11.0",
     "pyyaml==6.0.4",
     "ruff==0.17.7",
@@ -447,7 +447,6 @@ analysis.strict-equality-semantics = true
 analysis.strict-generic-narrowing = true
 
 [tool.pytest]
-fail_on_skip = [ "." ]
 log_cli = true
 xfail_strict = true
 
