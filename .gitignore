@@ -121,5 +121,4 @@ src/*/_setuptools_scm_version.py
 result
 
 # Vale styles downloaded by ``vale sync``
-styles/*
-!styles/snapper/
+styles/
